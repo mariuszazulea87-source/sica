@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentnie's Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+
+ font-family:'Poppins',sans-serif;
+ background:radial-gradient(circle at top,#ffccd5,#4a1c36 90%);
+ color:#fff;
+ height:auto;
+ overflow-x:hidden;
+ text-align:center;
+ cursor:none;
+}
+
+#typeText {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  max-width: 800px;
+  margin: 15px auto;
+  line-height: 0.6;
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:200px;
+ background:linear-gradient(to bottom, transparent, #0a0014);
+ pointer-events:none;
+}
+
+ /* ACTIVĂM PERSPECTIVA 3D PE PAGINĂ */
+.card3d:hover{
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.cursorGlow{
+ position:fixed;width:40px;height:40px;border-radius:50%;
+ background:rgba(255,200,220,0.6);
+ pointer-events:none;
+ transform:translate(-50%,-50%);
+ filter:blur(15px);
+ z-index:9999;
+ transition:transform .05s ease;
+}
+
+.bgMove{
+ position:fixed;width:200%;height:200%;
+ background:
+  radial-gradient(circle at 20% 30%,rgba(255,200,230,0.15),transparent 40%),
+  radial-gradient(circle at 70% 70%,rgba(200,180,255,0.15),transparent 40%);
+ animation:bgShift 60s linear infinite alternate;
+ z-index:-2;
+}
+
+@keyframes bgShift{from{transform:translate(-5%,-5%)}to{transform:translate(-10%,-10%)}}
+#moon{
+ position:fixed;top:50px;right:80px;width:220px;height:220px;
+ background:radial-gradient(circle at 40% 40%,#fff,#ccc 60%);
+ border-radius:50%;box-shadow:0 0 60px rgba(255,255,255,0.3);z-index:-1;
+}
+
+.hero{min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+h1{font-size:57px;text-shadow:0 0 20px #ffb3c6;margin-bottom:10px;}
+button{
+ padding:16px 38px;border:none;border-radius:50px;
+ background:linear-gradient(45deg,#ff7aa1,#ffb3c6);
+ color:white;font-size:22px;cursor:pointer;box-shadow:0 0 20px #f9c5d3;transition:.3s;
+}
+
+button:hover{transform:scale(1.07);}
+.counter{margin-top:16px;font-size:22px;color:#ffe6f0;}
+.gallery{display:flex;justify-content:center;flex-wrap:wrap;margin:60px 0;}
+.gallery img{
+ width:285px;height:400px;object-fit:cover;margin:12px;border-radius:18px;
+ filter:blur(4px);transition:.5s ease;cursor:pointer;box-shadow:0 0 15px rgba(255,180,200,.3);
+}
+
+.gallery img.show{filter:blur(10);transform:scale(1.05);}
+.gallery img.active{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.8);filter:blur(0);z-index:20;transition:all .3s ease;}
+.story{
+ opacity:0;transform:translateY(40px);transition:1s;font-size:20px;padding:40px 20px;
+ background:rgba(0,0,0,0.2);margin:30px auto;width:80%;position:relative;border-radius:25px;backdrop-filter:blur(8px);
+}
+
+.story.visible{opacity:1;transform:translateY(0);}
+.dove,.heartCarry{
+ position:absolute;font-size:52px;opacity:0;transition:2s ease-in-out;pointer-events:none;z-index:5;
+}
+
+.popup{
+ position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+ background:rgba(0,0,0,0.9);padding:30px;border-radius:20px;
+ display:none;z-index:10;box-shadow:0 0 40px pink;
+} 
+
+.story:last-of-type {
+ margin-bottom:0;
+ padding-bottom120px;
+} 
+
+.fadeOut {
+  opacity: 0 !important;
+  transition: opacity 1s ease;
+}
+
+.story{
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.loveTransition{
+ height: 60vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ position:relative;
+ overflow:hidden;
+}
+
+.loveGlow{
+ position:absolute;
+ width:600px;
+ height:600px;
+ background:radial-gradient(circle, rgba(255,0,120,0.4) 0%, transparent 70%);
+ animation:pulseGlow 4s infinite ease-in-out;
+ filter:blur(60px);
+}
+
+/*#popup{
+ display:flex;
+ gap:20px;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+}*/
+
+#noBtn{
+ position:relative;
+ transition:transform .25s ease;
+}
+
+@keyframes pulseGlow{
+ 0%{ transform:scale(0.8); opacity:0.5;}
+ 50%{ transform:scale(1.2); opacity:1;}
+ 100%{ transform:scale(0.8); opacity:0.5;}
+}
+
+.loveFinalText{
+ font-size:36px;
+ color:white;
+ text-align:center;
+ z-index:2;
+ animation:fadeIn 3s ease forwards;
+ opacity:0;
+}
+
+@keyframes fadeIn{
+ to{opacity:1}
+}
+
+.glowDot{
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,200,230,.6);
+  box-shadow: 0 0 20px pink;
+  animation: floatGlow 12s linear infinite;
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+canvas{position:fixed;top:0;left:0;z-index:-1;}
+@keyframes rise{to{transform:translateY(-130vh);opacity:0;}}
+@keyframes fallStar{from{top:-10px;opacity:0.7;}to{top:110vh;opacity:0;}}
+@keyframes floatGlow{
+  0%{ transform: translateY(0) translateZ(-200px);}
+  100%{ transform: translateY(-120vh) translateZ(200px);}
+}
+</style>
+</head>
+<body>
+<div class="bgMove"></div>
+<div id="moon"></div>
+<canvas id="stars"></canvas>
+<div class="cursorGlow" id="cursorGlow"></div>
+
+<div class="hero">
+ <h1>Pentru ❤️ ANASTASIA ❤️</h1>
+ <div id="typeText"></div>
+ <div class="counter" id="counter"></div>
+ <button id="loveButton">Apasă aici iubirea mea</button>
+</div>
+
+<div class="gallery">
+ <img src="poza1.jpg">
+ <img src="poza2.jpg" id="middleImg">
+ <img src="poza3.jpg">
+</div>
+
+<div class="story">
+ Într-o lume plină de haos și agitație, dragostea noastră a rămas un far de lumină. Fiecare zâmbet al tău mi-a arătat că magia există, fiecare moment petrecut împreună ne-a întărit sufletele. Nu uita niciodată cât de minunată ești și cât de mult te iubesc.
+</div>
+<div class="story">
+ Povestea noastră continuă să crească în fiecare zi: cu răbdare, cu înțelegere și cu dragoste infinită. Nimic nu ne poate opri, căci împreună suntem invincibili. Împreună construim un univers al iubirii.
+</div>
+
+
+<section class="loveTransition">
+  <div class="loveGlow"></div>
+  <h2 class="loveFinalText">Povestea noastră abia începe… 💖</h2>
+</section>
+
+
+
+<div id="dove1" class="dove">🕊️</div>
+<div id="dove2" class="dove">🕊️</div>
+<div id="carryHeart" class="heartCarry">💖</div>
+
+<div id="popup" class="popup">
+ <h2>Vrei să fii jumătatea mea? 💖</h2>
+ <button id="yesBtn" onclick="sayYes()">DA</button>
+ <button id="noBtn">NU</button> 
+</div>
+
+<audio id="loveMusic" loop>
+ <source src="muzica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message="Tu ești liniștea mea și cel mai frumos vis al meu.";
+let i=0;(function typing(){if(i<message.length){typeText.innerHTML+=message[i++];setTimeout(typing,35);}})();
+
+// Cursor + hearts
+const cursorGlow=document.getElementById("cursorGlow");
+document.addEventListener("mousemove",(e)=>{
+ cursorGlow.style.left=e.clientX+"px";
+ cursorGlow.style.top=e.clientY+"px";
+ createCursorHeart(e.clientX,e.clientY);
+});
+
+// === 3D DEPTH CONTROLLER ===
+
+function createCursorHeart(x,y){
+ let h=document.createElement("div");
+ h.innerHTML="💖";
+ h.style.position="fixed";
+ h.style.left=x+"px";
+ h.style.top=y+"px";
+ h.style.fontSize=(10+Math.random()*15)+"px";
+ h.style.opacity=1;
+ h.style.pointerEvents="none";
+ h.style.transition="all 1s ease-out";
+ document.body.appendChild(h);
+ setTimeout(()=>{h.style.top=(y-100)+"px";h.style.opacity=0;},50);
+ setTimeout(()=>h.remove(),1200);
+}
+
+// Gallery zoom
+window.onload=()=>{
+ document.querySelectorAll(".gallery img").forEach((img,i)=>{
+  setTimeout(()=>img.classList.add("show"),i*400);
+  img.addEventListener("click",()=>{
+   img.classList.add("active");
+   setTimeout(()=>img.classList.remove("active"),2000);
+  });
+ });
+};
+
+// Stars
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resizeCanvas();window.addEventListener("resize",resizeCanvas);
+let stars=[];
+for(let i=0;i<180;i++) stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5});
+function animateStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="white";
+ stars.forEach(s=>{
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+  s.y+=0.2;if(s.y>canvas.height)s.y=0;
+ });
+ requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// Falling stars
+function createFallingStar(){
+ let star=document.createElement("div");
+ star.style.position="fixed";
+ star.style.left=Math.random()*100+"vw";
+ star.style.top="-10px";
+ star.style.fontSize=(5+Math.random()*10)+"px";
+ star.style.color="white";
+ star.style.opacity=0.7;
+ star.innerHTML="⭐";
+ star.style.animation="fallStar "+(2+Math.random()*2)+"s linear forwards";
+ document.body.appendChild(star);
+ setTimeout(()=>star.remove(),4000);
+}
+setInterval(createFallingStar,700);
+
+let glowCycle;
+
+function createFloatingGlow(){
+  let g = document.createElement("div");
+  g.className = "glowDot";
+  g.style.left = Math.random()*100 + "vw";
+  g.style.top  = Math.random()*100 + "vh";
+  g.style.transform = `translateZ(${Math.random()*600-300}px)`;
+  document.body.appendChild(g);
+
+  // dispare încet
+  setTimeout(()=> {
+    g.style.opacity = "0";
+    g.style.transform += " scale(0.3)";
+  }, 2000);
+
+  // ștergere completă
+  setTimeout(()=> g.remove(), 3000);
+}
+
+function glowWave(){
+  // faza de înmulțire (burst)
+  for(let i=0;i<100;i++){
+    setTimeout(createFloatingGlow, i*60);
+  }
+}
+
+// repetă valul
+glowCycle = setInterval(glowWave, 4000);
+
+// pornește imediat primul val
+glowWave();
+
+/*function createFloatingGlow(){
+  let g = document.createElement("div");
+  g.style.position="fixed";
+  g.style.left=Math.random()*100+"vw";
+  g.style.top=Math.random()*100+"vh";
+  g.style.width="6px";
+  g.style.height="6px";
+  g.style.borderRadius="50%";
+  g.style.background="rgba(255,200,230,.6)";
+  g.style.boxShadow="0 0 20px pink";
+  g.style.transform=`translateZ(${Math.random()*600-300}px)`;
+  g.style.animation="floatGlow 12s linear infinite";
+  document.body.appendChild(g);
+}
+setInterval(createFloatingGlow,300);*/
+
+/* --- HULUBI + INIMI CINEMATIC --- */
+let loveActive=false;
+function updateDovePositions(){
+ if(!loveActive) return;
+ let mid=middleImg.getBoundingClientRect();
+ let scrollY=window.scrollY;
+ let centerX=mid.left+mid.width/2;
+ let centerY=mid.top+scrollY+mid.height/2;
+ dove1.style.left=(centerX-80)+"px"; dove1.style.top=(centerY-120)+"px";
+ dove2.style.left=(centerX+30)+"px"; dove2.style.top=(centerY-120)+"px";
+ carryHeart.style.left=(centerX-20)+"px"; carryHeart.style.top=(centerY-110)+"px";
+}
+window.addEventListener("resize",updateDovePositions);
+window.addEventListener("scroll",updateDovePositions);
+
+
+// LOVE EFFECTS + CONFETTI
+const loveBtn=document.getElementById("loveButton");
+loveBtn.addEventListener("click",()=>{
+ document.getElementById("loveMusic").play();
+ loveActive=true;
+ const dove1=document.getElementById("dove1");
+ const dove2=document.getElementById("dove2");
+ const heart=document.getElementById("carryHeart");
+ dove1.style.opacity=1;
+ dove2.style.opacity=1;
+ heart.style.opacity=1;
+ updateDovePositions();
+ heartBoom();
+ createConfetti();
+
+ // 🔥 DISPAR DUPĂ 3 SEC
+ setTimeout(() => {
+   dove1.classList.add("fadeOut");
+   dove2.classList.add("fadeOut");
+   heart.classList.add("fadeOut");
+
+   // după fade, le resetăm ca să poată fi reapelat efectul
+   setTimeout(() => {
+     dove1.style.opacity = 0;
+     dove2.style.opacity = 0;
+     heart.style.opacity = 0;
+     dove1.classList.remove("fadeOut");
+     dove2.classList.remove("fadeOut");
+     heart.classList.remove("fadeOut");
+     loveActive = false;
+   }, 1000);
+
+ }, 3000);
+
+});
+
+function heartBoom(){
+ for(let r=0;r<15;r++){
+  setTimeout(()=>{
+   for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.style.position="fixed";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="100vh";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    h.style.animation="rise 4s linear forwards";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+   }
+  },r*300);
+ }
+ setTimeout(()=>{document.getElementById("popup").style.display="block";},2500);
+}
+
+function createConfetti(){
+ for(let i=0;i<60;i++){
+  let c=document.createElement("div");
+  c.innerHTML="💖";
+  c.style.position="fixed";
+  c.style.left=Math.random()*100+"vw";
+  c.style.top="-20px";
+  c.style.fontSize=(10+Math.random()*15)+"px";
+  c.style.opacity=0.8;
+  c.style.pointerEvents="none";
+  c.style.transition="all 5s linear";
+  document.body.appendChild(c);
+  setTimeout(()=>{
+   c.style.top="100vh";
+   c.style.transform="rotate("+Math.random()*360+"deg)";
+  },50);
+  setTimeout(()=>c.remove(),5000);
+ }
+}
+
+function closePop(){document.getElementById("popup").style.display="none";}
+function sayYes(){
+ clearInterval(runInterval);
+ runMode = false;
+ noBtn.style.transform = "translate(0,0) rotate(0deg)";
+
+ const popup = document.getElementById("popup");
+ popup.innerHTML = "<h2 id='loveMsg'>Te iubesc la infinit ❤️</h2>";
+
+ // dispare după 3 secunde
+ setTimeout(() => {
+   popup.classList.add("fadeOut");
+
+   setTimeout(() => {
+     popup.style.display = "none";
+     popup.classList.remove("fadeOut");
+
+     // readucem popup-ul inițial pentru următorul click
+     popup.innerHTML = `
+       <h2>Vrei să fii jumătatea mea? 💖</h2>
+       <button onclick="sayYes()">DA</button>
+       <button onclick="closePop()">NU</button>
+     `;
+   }, 1000);
+
+ }, 3000);
+}
+
+//edit
+const noBtn = document.getElementById("noBtn");
+let runMode = false;
+let runInterval;
+
+// CÂND apeși pe NU → intră în panică și fuge
+noBtn.addEventListener("click", () => {
+ if(runMode) return; // deja fuge
+ runMode = true;
+ startRunning();
+});
+
+function startRunning(){
+ runInterval = setInterval(() => {
+   const x = (Math.random() - 0.5) * window.innerWidth * 0.8;
+   const y = (Math.random() - 0.5) * window.innerHeight * 0.6;
+   noBtn.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*360}deg)`;
+ }, 400);
+}
+
+
+/* CONTOR */
+const startDate = new Date("2025-03-26T00:00:00");
+
+function updateCounter() {
+    const now = new Date();
+
+    // --- ANI ---
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    let hours = now.getHours() - startDate.getHours();
+    let minutes = now.getMinutes() - startDate.getMinutes();
+    let seconds = now.getSeconds() - startDate.getSeconds();
+
+    // Ajustăm negativurile
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+    if (days < 0) {
+        // numărul de zile din luna anterioară
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonth;
+        months--;
+    }
+    if (months < 0) { months += 12; years--; }
+    days+=1;
+
+ // Total luni (ca înainte, dar corect)
+ let totalMonths = years * 12 + months;
+
+ counter.innerHTML = `Împreună de ${totalMonths} luni ${days} zile ${hours}h ${minutes}m ${seconds}s ❤️`;
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// Scroll reveal stories
+const stories=document.querySelectorAll(".story");
+window.addEventListener("scroll",()=>{
+ stories.forEach(st=>{
+  const top=st.getBoundingClientRect().top;
+  if(top<window.innerHeight-100) st.classList.add("visible");
+ });
+});
+
+function lockScrollToContent() {
+ const docHeight=
+document.documentElement.scrollHeight;
+ const winHeight=window.innerHeight;
+
+ if(docHeight<=winHeight) {
+   document.body.style.overflowY=
+"hidden";
+ } else {
+   document.body.style.overflowY=
+"auto";
+ }
+}
+window.addEventListener("load", lockScrollHeight);
+window.addEventListener("resize", lockScrollHeight);
+
+
+window.addEventListener("load", 
+lockScrollToContent);
+window.addEventListener("resize",
+lockScrollToContent);
+
+</script>
+</body>
+</html>
